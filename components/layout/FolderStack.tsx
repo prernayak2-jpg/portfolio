@@ -9,9 +9,10 @@ import styles from "./FolderStack.module.css";
 // Picked to look random, but fixed so the folders don't jump around on
 // every visit. Change these to restagger the tabs. (On wide screens they're
 // spread out further by --tab-scale in the CSS.)
-const TAB_OFFSETS = [24, 60, 24, 110]; // Side Quests lines up with Dashboard
+// Home, About Me, Projects, Side Quests, Creatives. Side Quests lines up with Home.
+const TAB_OFFSETS = [24, 150, 60, 24, 110];
 
-// Which folder belongs to this page (the Dashboard if none matches).
+// Which folder belongs to this page (Home if none matches).
 function openFolderFor(pathname: string) {
   const index = indexLinks.findIndex(
     (link) =>

@@ -1,13 +1,11 @@
 import { about } from "@/content/about";
 import styles from "./AboutSection.module.css";
 
-// About Me, shown on the Dashboard below the first screen: the statement and
-// CV button, then skills, education and work history. (Name and title are
-// already on the first screen, so they aren't repeated here.)
-// (It used to be its own page; /about now leads here.)
+// About Me (the /about page, in its own folder): the statement and CV
+// button, then skills, education and work history.
 export default function AboutSection() {
   return (
-    <section id="about" className={styles.page}>
+    <section className={styles.page}>
       {/* ---------- Intro ---------- */}
       <div className={styles.intro}>
         {about.statement.map((paragraph, index) => (
@@ -18,7 +16,7 @@ export default function AboutSection() {
 
         {/* `download` tells the browser to save the file instead of opening it. */}
         <a href={about.cvFile} download className={styles.button}>
-          Download CV ↓
+          Download RESUME ↓
         </a>
       </div>
 

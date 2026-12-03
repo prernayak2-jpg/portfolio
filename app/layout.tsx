@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Josefin_Sans, Rock_Salt } from "next/font/google";
 import Header from "@/components/layout/Header";
 import FolderStack from "@/components/layout/FolderStack";
@@ -23,6 +23,13 @@ const bodyFont = Josefin_Sans({
 export const metadata: Metadata = {
   title: "Prerna | Portfolio",
   description: "Portfolio of Prerna Nayak, designer and architect.", // shown by Google and in link previews
+};
+
+// Adds <meta name="color-scheme" content="only light"> to every page: tells
+// browsers the site has no dark version, so they must not darken it, even
+// when the visitor's browser or computer is in dark mode.
+export const viewport: Viewport = {
+  colorScheme: "only light",
 };
 
 // Every page sits inside its own open folder in the folder stack.

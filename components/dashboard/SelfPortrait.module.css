@@ -9,15 +9,6 @@
   mix-blend-mode: multiply;
 }
 
-/* Dark mode: flip the drawing to light lines on black, then "screen" makes
-   the black vanish into the dark page the same way. */
-@media (prefers-color-scheme: dark) {
-  .frame {
-    filter: invert(1);
-    mix-blend-mode: screen;
-  }
-}
-
 .media {
   display: block;
   width: 100%;

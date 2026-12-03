@@ -6,7 +6,7 @@
   --header-height: 28px;
 
   /* The folder stack (components/layout/FolderStack.tsx) */
-  --fold-count: 4; /* number of folders: keep in step with content/navigation.ts */
+  --fold-count: 5; /* number of folders: keep in step with content/navigation.ts */
   --fold-edge: 18px; /* height of a closed folder's band */
   --fold-tab-h: 18px; /* how far a tab sticks up */
   --fold-inset: 3vw; /* gap between the folders' sides and the screen's edges */
@@ -19,20 +19,13 @@
   );
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-    --outside: #1f1f1f;
-  }
-}
-
-/* Phones: a slimmer header, so more of the screen is left for content. */
+/* Phones: the folder bands and tabs are a little taller than on a computer,
+   so they're big enough to tap with a finger. */
 @media (max-width: 700px) {
   :root {
     --header-height: 28px;
-    --fold-edge: 16px;
-    --fold-tab-h: 15px;
+    --fold-edge: 22px;
+    --fold-tab-h: 22px;
   }
 }
 
@@ -72,13 +65,25 @@ h1 {
   line-height: 1.5;
 }
 
+/* Hidden from view, but still read out by screen readers and seen by
+   search engines (e.g. a page heading the design doesn't show). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+/* The site always looks the same, even when the visitor's browser or
+   computer is set to dark mode. "light" also keeps the browser's own bits
+   (scrollbars, form controls) light. */
+html {
+  color-scheme: only light;
 }

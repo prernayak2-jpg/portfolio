@@ -1,5 +1,5 @@
-/* Dashboard's first screen: fills its open folder exactly. About Me comes
-   after it, so it only shows when scrolling down. */
+/* Home's first screen: fills its open folder exactly. The text below it
+   only shows when scrolling down. */
 .dashboard {
   position: relative; /* the "scroll" hint is placed inside it */
   display: flex;
@@ -72,11 +72,23 @@
   }
 }
 
+/* ---------- The text below the first screen ---------- */
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 80px 40px 120px;
+  font-size: 16px;
+  line-height: 1.8;
+  text-align: center;
+}
+
 /* The drawing is centred top to bottom in the folder (the grid's
-   align-items: center). Its height grows and shrinks with the screen:
-   15% bigger than it used to be (when it filled the folder minus about
-   114px of padding and the "scroll" hint), but never taller than the
-   folder itself minus a small margin, so it always fits without scrolling. */
+   align-items: center). Its height grows and shrinks with the screen, but
+   is never taller than the folder minus a small margin, so it always fits
+   without scrolling. */
 .portrait {
   grid-area: portrait;
   height: min(
@@ -98,6 +110,10 @@
 @media (max-width: 700px) {
   .dashboard {
     padding: 16px 0 64px; /* room at the bottom for the "scroll" hint */
+  }
+
+  .more {
+    padding: 48px 20px 80px;
   }
 
   .content {

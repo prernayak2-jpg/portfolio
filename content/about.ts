@@ -24,6 +24,7 @@ export type About = {
   logo: string; // the name shown in the top bar
   title: string;
   statement: string[];
+  homeText: string[]; // paragraphs on the Home page, below the first screen
   photo: string;
   cvFile: string;
   email: string;
@@ -42,10 +43,14 @@ export const about: About = {
   statement: [
     "A motivated and adaptable Architect with a growing focus on healthcare design and proficiency in BIM technologies. I am driven by a strong desire to learn, explore new ideas, and contribute meaningfully to collaborative design environments.",
   ],
+  // Shown on the Home page when scrolling down. Placeholder: replace with your own words.
+  homeText: [
+    "Placeholder paragraph. Write a few lines here about what this portfolio holds, what you care about in design, or what you're working on right now. Visitors see it when they scroll down on the Home page.",
+  ],
   photo: "/placeholder.svg",
   cvFile: "/cv.pdf", // put your CV at public/cv.pdf
   email: "prernayak2@gmail.com",
-  linkedin: "https://www.linkedin.com/",
+  linkedin: "https://www.linkedin.com/in/prernayak",
   instagram: "https://www.instagram.com/", // PLACEHOLDER: put your profile link here
   phone: "+91 00000 00000", // PLACEHOLDER: put your real number here
 
@@ -55,9 +60,14 @@ export const about: About = {
     { category: "Soft skills", items: ["Team coordination", "Story telling"] },
   ],
 
+  // Most recent first. Add `years: "2019 – 2024"` to any line to show its dates.
   education: [
-    { degree: "Master of Architecture", school: "Placeholder University" },
-    { degree: "Bachelor of Architecture", school: "Placeholder College" },
+    {
+      degree: "Bachelor of Architecture",
+      school: "MSAP, Manipal School of Architecture and Planning, Manipal",
+    },
+    { degree: "Senior Secondary", school: "VIKAS PU, Mangalore" },
+    { degree: "High School", school: "The Yenepoya School, Mangalore" },
   ],
 
   // Most recent job first.

@@ -114,6 +114,15 @@
   text-transform: uppercase;
 }
 
+/* ---------- Touch screens (phones, tablets) ---------- */
+/* A finger can't hover, so the photos would stay grey forever. On screens
+   that can't hover, show every photo in full colour from the start. */
+@media (hover: none) {
+  .image {
+    filter: none;
+  }
+}
+
 /* ---------- Phones: one card per row, tighter spacing ---------- */
 @media (max-width: 700px) {
   .board {

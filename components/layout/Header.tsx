@@ -9,7 +9,7 @@ export default function Header() {
         {about.logo}
       </Link>
 
-      {/* Right side: email, LinkedIn, Instagram and phone as small icons. */}
+      {/* Right side: email, LinkedIn and Instagram as small icons. */}
       <div className={styles.links}>
         <a href={`mailto:${about.email}`} className={styles.icon} aria-label="Email" title="Email">
           {/* An envelope, drawn as lines. */}
@@ -49,19 +49,6 @@ export default function Header() {
             <rect x="3" y="3" width="18" height="18" rx="5" />
             <circle cx="12" cy="12" r="4" />
             <circle cx="17.2" cy="6.8" r="0.6" className={styles.dot} />
-          </svg>
-        </a>
-
-        {/* "tel:" links start a call on phones (spaces removed from the number). */}
-        <a
-          href={`tel:${about.phone.replace(/\s/g, "")}`}
-          className={styles.icon}
-          aria-label={`Phone: ${about.phone}`}
-          title={about.phone}
-        >
-          {/* A phone handset, drawn as a line. */}
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.6 3.5 L9.4 3.5 L10.8 7.8 L8.9 9.4 C9.9 11.6 12.4 14.1 14.6 15.1 L16.2 13.2 L20.5 14.6 L20.5 17.4 C20.5 18.8 19.3 20 17.9 20 C10.3 19.6 4.4 13.7 4 6.1 C4 4.7 5.2 3.5 6.6 3.5 Z" />
           </svg>
         </a>
       </div>

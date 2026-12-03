@@ -161,6 +161,7 @@
   }
 
   .tabMiddle {
-    font-size: 10px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 }

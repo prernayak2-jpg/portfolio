@@ -1,11 +1,10 @@
 import { about } from "@/content/about";
 import SelfPortrait from "@/components/dashboard/SelfPortrait";
-import AboutSection from "@/components/dashboard/AboutSection";
 import styles from "./page.module.css";
 
-// Dashboard: the first screen is the self portrait and the intro, filling
-// the open Dashboard folder exactly. Scrolling down inside the folder shows
-// About Me. Projects are not shown here; they live on the Projects page (/projects).
+// Home: the first screen is the self portrait and the intro, filling the
+// open Home folder exactly. Scrolling down inside the folder shows a short
+// text (about.homeText). About Me has its own folder and page (/about).
 export default function Home() {
   return (
     <main>
@@ -26,8 +25,8 @@ export default function Home() {
           </div>
         </div>
 
-        {/* A hand-drawn "scroll" hint: About Me is further down. */}
-        <a href="#about" className={styles.scrollHint}>
+        {/* A hand-drawn "scroll" hint: there's more further down. */}
+        <a href="#more" className={styles.scrollHint}>
           <span>scroll</span>
           <svg viewBox="0 0 24 48" aria-hidden="true">
             {/* A slightly wobbly line and arrowhead, as if drawn by hand. */}
@@ -38,7 +37,11 @@ export default function Home() {
       </div>
 
       {/* ---------- Below it, seen when scrolling down ---------- */}
-      <AboutSection />
+      <section id="more" className={styles.more}>
+        {about.homeText.map((paragraph, index) => (
+          <p key={index}>{paragraph}</p>
+        ))}
+      </section>
     </main>
   );
 }
