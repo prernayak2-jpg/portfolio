@@ -21,6 +21,9 @@ const bodyFont = Josefin_Sans({
 });
 
 export const metadata: Metadata = {
+  // The site's public address. Link previews (WhatsApp, LinkedIn…) use it
+  // to build full links to images. Update it if the domain changes.
+  metadataBase: new URL("https://prernayakme.vercel.app"),
   title: "Prerna | Portfolio",
   description: "Portfolio of Prerna Nayak, designer and architect.", // shown by Google and in link previews
 };

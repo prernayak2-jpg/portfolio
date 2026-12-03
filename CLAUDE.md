@@ -20,7 +20,7 @@ Personal portfolio website. Fully separate from any other project (e.g. complian
 - **Mobile (2026-12-03):** phone rules use `@media (max-width: 700px)`. On phones folder bands/tabs are 22px tall (tappable), tab text 12px. Touch screens can't hover, so `@media (hover: none)` shows hover-only colour from the start (project card photos, Side Quests gradient + picture).
 - **No dark mode (decided 2026-11-23):** the site must look the same whatever the visitor's browser/OS theme. All `prefers-color-scheme: dark` rules were removed and `html { color-scheme: only light }` is set in globals.css. Don't add dark-mode styles.
   - One component per section (Hero, About, Projects, Experience, Contact) so they can be reordered/restyled
-- Hosting: Vercel (via GitHub). Deferred to a later session by choice.
+- Hosting: Vercel, auto-deploys on every push to GitHub `prernayak2-jpg/portfolio` (main). Live at **https://prernayakme.vercel.app/** (domain renamed by owner; old address was portfolio-gamma-eight-epee1wwlns.vercel.app). Same address is set as `metadataBase` in app/layout.tsx.
 
 ## Site structure (decided 2026-09-27)
 Owner works in architecture design. Reference site: https://al3xx.li (use as structural base, not to copy).
