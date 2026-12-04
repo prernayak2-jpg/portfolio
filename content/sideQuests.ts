@@ -37,9 +37,4 @@ export const sideQuests: SideQuest[] = [
     // a soft rose from the red lettering, and a pale night-sky blue.
     colors: ["#fdf6e3", "#fbe3a0", "#f5c75e", "#f4b3ab", "#b9c7ee"],
   },
-  {
-    title: "Placeholder side quest three",
-    description: "A short line about what this side quest is.",
-    year: "2024",
-  },
 ];

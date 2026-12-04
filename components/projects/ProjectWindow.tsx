@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Project, ProjectCard } from "@/content/projects";
+import { unlockProject } from "@/app/projects/actions";
 import SheetViewer from "./SheetViewer";
 import styles from "./ProjectWindow.module.css";
 
@@ -15,6 +16,8 @@ type Props = {
 export default function ProjectWindow({ project, locked }: Props) {
   const router = useRouter();
   const [isMaximized, setIsMaximized] = useState(false);
+  // A locked project's details, once the right PIN has been entered.
+  const [unlocked, setUnlocked] = useState<Project | null>(null);
 
   useEffect(() => {
     // Escape closes the window.
@@ -70,7 +73,13 @@ export default function ProjectWindow({ project, locked }: Props) {
             {project.title}
           </h1>
 
-          {locked ? <LockScreen /> : <ProjectDetails project={project as Project} />}
+          {unlocked ? (
+            <ProjectDetails project={unlocked} />
+          ) : locked ? (
+            <LockScreen slug={project.slug} onUnlock={setUnlocked} />
+          ) : (
+            <ProjectDetails project={project as Project} />
+          )}
         </div>
       </div>
     </div>
@@ -187,21 +196,47 @@ function ProjectDetails({ project }: { project: Project }) {
 }
 
 // ---------- Shown instead of the details when a project is locked ----------
-// The code box is a placeholder: real unlocking is built in Step 8.
-function LockScreen() {
+// The PIN is checked on the server (app/projects/actions.ts). Only if it's
+// right does the server send the project's details back.
+function LockScreen({ slug, onUnlock }: { slug: string; onUnlock: (project: Project) => void }) {
+  const [pin, setPin] = useState("");
   const [message, setMessage] = useState("");
+  const [checking, setChecking] = useState(false);
+
+  async function handleSubmit(event: React.FormEvent) {
+    event.preventDefault(); // stop the page from reloading
+    setChecking(true);
+    setMessage("");
+    const project = await unlockProject(slug, pin);
+    setChecking(false);
+    if (project) {
+      onUnlock(project);
+    } else {
+      setMessage("That PIN isn't right. Please try again.");
+      setPin("");
+    }
+  }
 
   return (
-    <form
-      className={styles.lock}
-      onSubmit={(event) => {
-        event.preventDefault(); // stop the page from reloading
-        setMessage("Unlocking isn't built yet. It comes in Step 8.");
-      }}
-    >
-      <p>🔒 This project is private. Enter your access code to view it.</p>
-      <input type="text" placeholder="Access code" aria-label="Access code" />
-      <button type="submit">Unlock</button>
+    <form className={styles.lock} onSubmit={handleSubmit}>
+      <p>🔒 This project is private. Enter the 4-digit PIN to view it.</p>
+      <input
+        type="password" // shows dots instead of the digits
+        inputMode="numeric" // phones show the number keypad
+        autoComplete="off"
+        maxLength={4}
+        pattern="[0-9]{4}"
+        title="4 digits"
+        required
+        placeholder="PIN"
+        aria-label="4-digit PIN"
+        value={pin}
+        onChange={(event) => setPin(event.target.value.replace(/[^0-9]/g, ""))}
+        autoFocus
+      />
+      <button type="submit" disabled={checking}>
+        {checking ? "Checking…" : "Unlock"}
+      </button>
       {message && <p className={styles.label}>{message}</p>}
     </form>
   );

@@ -154,4 +154,18 @@ export const projects: Project[] = [
     pdf: "/projects/metamorphosis/metamorphosis.pdf",
     pdfLabel: "Download detailed project",
   },
+  {
+    // Locked: opening it asks for the PIN. The PIN is NOT kept here (this
+    // file is public on GitHub): it lives in .env.local and on Vercel as
+    // PROJECTS_PIN. Everything below the card info is only sent after the
+    // right PIN is entered (see app/projects/actions.ts).
+    slug: "healthcare-design",
+    id: "07",
+    title: "Healthcare Design",
+    locked: true,
+    summary: "Coming soon",
+    coverImage: "/projects/healthcare-design/cover.jpg", // saved in greyscale
+    type: "Professional | DA",
+    brief: "Coming soon. Project details will be added here.",
+  },
 ];

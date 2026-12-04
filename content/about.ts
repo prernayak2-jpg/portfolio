@@ -48,16 +48,30 @@ export const about: About = {
     "Placeholder paragraph. Write a few lines here about what this portfolio holds, what you care about in design, or what you're working on right now. Visitors see it when they scroll down on the Home page.",
   ],
   photo: "/placeholder.svg",
-  cvFile: "/cv.pdf", // put your CV at public/cv.pdf
+  cvFile: "/Resume_Prerna_Nayak.pdf", // copy of D:/Portfoliowebsite_data/Resume_Prerna_Nayak.pdf
   email: "prernayak2@gmail.com",
   linkedin: "https://www.linkedin.com/in/prernayak",
-  instagram: "https://www.instagram.com/", // PLACEHOLDER: put your profile link here
+  instagram: "https://www.instagram.com/prernayak/", // @prernayak
   phone: "+91 00000 00000", // PLACEHOLDER: put your real number here
 
   skills: [
-    { category: "3D / CAD", items: ["Sketchup", "Revit", "AutoCAD"] },
-    { category: "Visualization", items: ["Enscape", "Photoshop", "InDesign" , "Twinmotion"] },
-    { category: "Soft skills", items: ["Team coordination", "Story telling"] },
+    // Same as the "key skills" on the resume.
+    {
+      category: "Key skills",
+      items: ["Problem solving", "Concept storytelling", "AI-assisted rapid prototyping"],
+    },
+    {
+      category: "Visualisation",
+      items: [
+        "Autodesk – AutoCAD",
+        "Autodesk – Revit",
+        "SketchUp",
+        "Twinmotion",
+        "Adobe – Photoshop",
+        "Adobe – InDesign",
+        "Microsoft Office",
+      ],
+    },
   ],
 
   // Most recent first. Add `years: "2019 – 2024"` to any line to show its dates.

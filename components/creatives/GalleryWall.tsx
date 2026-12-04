@@ -22,7 +22,7 @@ const LOOK: Look = "sketch";
 const PHOTO_ROWS = 2;
 
 // Frame height as a share of the wall's height.
-const frameHeights = { small: 0.22, medium: 0.3, large: 0.4 };
+const frameHeights = { small: 0.32, medium: 0.43, large: 0.5 };
 // Frame width ÷ height, used only until the photo or video has loaded
 // and its real shape is known.
 const DEFAULT_RATIO = 1;
