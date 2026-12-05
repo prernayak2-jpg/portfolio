@@ -43,9 +43,10 @@ export const about: About = {
   statement: [
     "A motivated and adaptable Architect with a growing focus on healthcare design and proficiency in BIM technologies. I am driven by a strong desire to learn, explore new ideas, and contribute meaningfully to collaborative design environments.",
   ],
-  // Shown on the Home page when scrolling down. Placeholder: replace with your own words.
+  // Shown on the Home page when scrolling down. Each line in quotes is one paragraph.
   homeText: [
-    "Placeholder paragraph. Write a few lines here about what this portfolio holds, what you care about in design, or what you're working on right now. Visitors see it when they scroll down on the Home page.",
+    "I've spent most of my life in Mangalore, a small coastal town that is also the medical hub of South India. Having grown up surrounded by doctors, it feels fitting that today I find myself learning and exploring healthcare design and planning.",
+    "Outside of work, I'm usually side-questing, trying to produce, design and bring different ideas to life, or quite literally touching grass, out in a park with some paint and paper.",
   ],
   photo: "/placeholder.svg",
   cvFile: "/Resume_Prerna_Nayak.pdf", // copy of D:/Portfoliowebsite_data/Resume_Prerna_Nayak.pdf
